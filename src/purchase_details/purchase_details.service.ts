@@ -110,6 +110,21 @@ export class PurchaseDetailsService {
       detail,
     };
   }
+
+  async findByPurchase(purchaseId: number) {
+  const details = await this.purchaseDetailRepository.find({
+    where: { purchase: { id: purchaseId } },
+    relations: ['product'],
+  });
+
+  return {
+    ok: true,
+    status: HttpStatus.OK,
+    message: 'Purchase details retrieved successfully',
+    details,
+  };
+}
+
   
   
 async remove(id: number): Promise<{ message: string }> {
@@ -124,6 +139,9 @@ async remove(id: number): Promise<{ message: string }> {
   await this.purchaseDetailRepository.save(detail);
   return { message: `Purchase with id ${id} has been deactivated` };
 }
+
+
+
 
 }
 

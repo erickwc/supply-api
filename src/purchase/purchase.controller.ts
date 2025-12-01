@@ -27,6 +27,19 @@ export class PurchaseController {
     return this.purchaseService.update(+id, updatePurchaseDto);
   }
 
+  // Activar una venta
+  @Patch(':id/activate')
+  activate(@Param('id') id: string) {
+    return this.purchaseService.activate(+id);
+  }
+
+  // Desactivar una venta (soft delete)
+  @Patch(':id/deactivate')
+  deactivate(@Param('id') id: string) {
+    return this.purchaseService.deactivate(+id);
+  }
+
+  // Eliminar permanentemente (hard delete)
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.purchaseService.remove(+id);

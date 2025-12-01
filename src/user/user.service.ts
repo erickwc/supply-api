@@ -56,7 +56,8 @@ export class UserService {
     return await this.userRepository.save(user);
   }
 
- async remove(id: number): Promise<{ message: string }> {
+  // Deactivate user
+  async remove(id: number): Promise<{ message: string }> {
     const user = await this.findOne(id);
 
     if (!user.isActive) {
@@ -68,5 +69,18 @@ export class UserService {
 
     return { message: `User with id ${id} has been deactivated` };
   }
-}
 
+  // Reactivate user
+  async reactivate(id: number): Promise<{ message: string }> {
+    const user = await this.findOne(id);
+
+    if (user.isActive) {
+      throw new NotFoundException(`User with id ${id} is already active`);
+    }
+
+    user.isActive = true;
+    await this.userRepository.save(user);
+
+    return { message: `User with id ${id} has been reactivated` };
+  }
+}

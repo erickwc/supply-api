@@ -113,17 +113,26 @@ export class PurchaseService {
     return this.purchaseRepository.save(purchase);
   }
 
-  async remove(id: number): Promise<{ message: string }> {
+   async activate(id: number) {
     const purchase = await this.findOne(id);
-
-    if (!purchase.isActive) {
-      throw new NotFoundException(`Purchase with id ${id} is already inactive`);
-    }
-
-    purchase.isActive = false;
-    await this.purchaseRepository.save(purchase);
-    return { message: `Purchase with id ${id} has been deactivated` };
+    purchase.isActive = true;
+    return await this.purchaseRepository.save(purchase);
   }
+
+  async deactivate(id: number) {
+    const purchase = await this.findOne(id);
+    purchase.isActive = false;
+    return await this.purchaseRepository.save(purchase);
+  }
+
+  async remove(id: number) {
+    const purchase = await this.findOne(id);
+    await this.purchaseRepository.remove(purchase);
+    return { message: `Venta con ID ${id} eliminada exitosamente` };
+  }
+
 }
+
+
 
 

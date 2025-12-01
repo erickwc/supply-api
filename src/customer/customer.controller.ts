@@ -1,3 +1,4 @@
+// customer.controller.ts
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { CustomerService } from './customer.service';
 import { CreateCustomerDto } from './dto/create-customer.dto';
@@ -31,5 +32,10 @@ export class CustomerController {
   async remove(@Param('id') id: string) {
     return this.customerService.remove(+id);
   }
-   
+
+  // ✅ Nueva ruta para reactivar
+  @Patch(':id/reactivate')
+  async reactivate(@Param('id') id: string) {
+    return this.customerService.reactivate(+id);
+  }
 }

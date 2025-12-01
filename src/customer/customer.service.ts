@@ -51,5 +51,25 @@ export class CustomerService {
 
     return { message: `User with id ${id} has been deactivated` };
   }
+
+  async reactivate(id: number): Promise<{ message: string }> {
+  const customer = await this.customerRepository.findOne({ where: { id } });
+
+  if (!customer) {
+    throw new NotFoundException(`Customer with id ${id} not found`);
+  }
+
+  if (customer.isActive) {
+    throw new NotFoundException(`Customer with id ${id} is already active`);
+  }
+
+  customer.isActive = true;
+  await this.customerRepository.save(customer);
+
+  return { message: `Customer with id ${id} has been reactivated` };
+}
+
+
+  
 }
 

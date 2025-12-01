@@ -33,4 +33,7 @@ export class UpdateProductDto {
   @IsOptional()
   @IsString()
   imageUrl?: string;
+
+   @IsOptional()
+  isActive?: boolean; // <-- agregar
 }

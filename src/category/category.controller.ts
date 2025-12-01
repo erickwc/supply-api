@@ -27,9 +27,14 @@ export class CategoryController {
     return this.categoryService.update(+id, updateCategoryDto);
   }
 
- @Delete(':id')
+  @Delete(':id')
   async remove(@Param('id') id: string) {
     return this.categoryService.remove(+id);
   }
-   
+
+  // 🔥 NUEVO: reactivar categoría
+  @Patch(':id/activate')
+  async activate(@Param('id') id: string) {
+    return this.categoryService.activate(+id);
+  }
 }

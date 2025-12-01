@@ -6,4 +6,5 @@ export class UpdatePurchaseDto {
   @IsOptional()
   @IsNumber()
   total?: number;
+  active?: boolean;
 }

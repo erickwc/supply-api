@@ -67,28 +67,36 @@ export class ProductService {
 
 
   async update(id: number, updateProductDto: UpdateProductDto): Promise<Product> {
-    const product = await this.findOne(id);
-    const { categoryId, supplierId, imageUrl, ...rest } = updateProductDto;
+  const product = await this.findOne(id);
+  const { categoryId, supplierId, imageUrl, isActive, ...rest } = updateProductDto;
 
-    Object.assign(product, rest);
+  // Actualizar propiedades normales
+  Object.assign(product, rest);
 
-
-    if (categoryId !== undefined) {
-      const category = await this.categoryRepository.findOneBy({ id: categoryId });
-      product.category = category ?? null;
-    }
-
-    if (supplierId !== undefined) {
-      const supplier = await this.supplierRepository.findOneBy({ id: supplierId });
-      product.supplier = supplier ?? null;
-    }
-
-    if (imageUrl !== undefined) {
-      product.imageUrl = imageUrl;
-    }
-
-    return this.productRepository.save(product);
+  // Actualizar categoría y proveedor si vienen
+  if (categoryId !== undefined) {
+    const category = await this.categoryRepository.findOneBy({ id: categoryId });
+    product.category = category ?? null;
   }
+
+  if (supplierId !== undefined) {
+    const supplier = await this.supplierRepository.findOneBy({ id: supplierId });
+    product.supplier = supplier ?? null;
+  }
+
+  // Actualizar imagen si viene
+  if (imageUrl !== undefined) {
+    product.imageUrl = imageUrl;
+  }
+
+  // 🔹 Actualizar isActive si viene
+  if (isActive !== undefined) {
+    product.isActive = isActive;
+  }
+
+  return this.productRepository.save(product);
+}
+
 
 
   async updateImageUrl(id: number, imageUrl: string): Promise<Product> {
@@ -110,4 +118,21 @@ export class ProductService {
 
     return { message: `Product with id ${id} has been deactivated` };
   }
+
+  async reactivate(id: number): Promise<{ message: string }> {
+  const product = await this.findOne(id);
+
+  if (product.isActive) {
+    throw new NotFoundException(`Product with id ${id} is already active`);
+  }
+
+  product.isActive = true;
+  await this.productRepository.save(product);
+
+  return { message: `Product with id ${id} has been reactivated` };
 }
+
+
+  
+}
+

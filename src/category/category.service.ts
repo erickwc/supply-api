@@ -37,7 +37,8 @@ export class CategoryService {
       relations: ['products'],
     });
 
-    if (!category) throw new NotFoundException(`Category with ID ${id} not found`);
+    if (!category)
+      throw new NotFoundException(`Category with ID ${id} not found`);
     return category;
   }
 
@@ -48,8 +49,8 @@ export class CategoryService {
     return await this.categoryRepository.save(category);
   }
 
-
- async remove(id: number): Promise<{ message: string }> {
+  // Desactivar categoría
+  async remove(id: number): Promise<{ message: string }> {
     const category = await this.findOne(id);
 
     if (!category.isActive) {
@@ -60,5 +61,19 @@ export class CategoryService {
     await this.categoryRepository.save(category);
 
     return { message: `Category with id ${id} has been deactivated` };
+  }
+
+  // 🔥 Reactivar categoría
+  async activate(id: number): Promise<{ message: string }> {
+    const category = await this.findOne(id);
+
+    if (category.isActive) {
+      throw new NotFoundException(`Category with id ${id} is already active`);
+    }
+
+    category.isActive = true;
+    await this.categoryRepository.save(category);
+
+    return { message: `Category with id ${id} has been reactivated` };
   }
 }

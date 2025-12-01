@@ -27,8 +27,14 @@ export class UserController {
     return this.userService.update(+id, updateUserDto);
   }
 
- @Delete(':id')
+  @Delete(':id')
   async remove(@Param('id') id: string) {
     return this.userService.remove(+id);
+  }
+
+  // Nueva ruta para reactivar usuario
+  @Patch(':id/reactivate')
+  async reactivate(@Param('id') id: string) {
+    return this.userService.reactivate(+id);
   }
 }

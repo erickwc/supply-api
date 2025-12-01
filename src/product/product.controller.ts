@@ -68,12 +68,13 @@ export class ProductController {
   }
 
   @Patch(':id')
-  async updateProduct(
-    @Param('id') id: string,
-    @Body() body: UpdateProductDto,
-  ) {
-    return this.productService.update(+id, body);
-  }
+async updateProduct(
+  @Param('id') id: string,
+  @Body() body: UpdateProductDto,
+) {
+  return this.productService.update(+id, body);
+}
+
 
 
   @Patch('upload-image/:id')
@@ -117,4 +118,11 @@ export class ProductController {
   remove(@Param('id') id: string) {
     return this.productService.remove(+id);
   }
+
+  @Patch(':id/reactivate')
+reactivate(@Param('id') id: string) {
+  return this.productService.reactivate(+id);
+}
+
+
 }

@@ -24,7 +24,7 @@ export class Product {
     from: (value: string) => parseFloat(value),
   }
 })
-price: number;
+  price: number;
 
   @Column('int', { default: 0 })
   stock: number;

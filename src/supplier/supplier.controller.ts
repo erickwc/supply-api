@@ -31,4 +31,10 @@ export class SupplierController {
   async remove(@Param('id') id: string) {
     return this.supplierService.remove(+id);
   }
+
+  @Patch(':id/reactivate')
+async reactivate(@Param('id') id: string) {
+  return this.supplierService.reactivate(+id);
+}
+
 }

@@ -1,4 +1,3 @@
-// src/app.module.ts
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -7,6 +6,7 @@ import { join } from 'path';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+
 import { ProductModule } from './product/product.module';
 import { CustomerModule } from './customer/customer.module';
 import { ShoppingCartModule } from './shopping_cart/shopping_cart.module';
@@ -18,32 +18,45 @@ import { PurchaseDetailsModule } from './purchase_details/purchase_details.modul
 import { UserModule } from './user/user.module';
 import { PurchaseModule } from './purchase/purchase.module';
 import { AuthModule } from './auth/auth.module';
+import { DashboardModule } from './dashboard/dashboard.module'; 
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
 
-    // TypeORM config (ajusta env vars en .env)
+    // TypeORM config
     TypeOrmModule.forRoot({
-      type: 'mysql',
-      host: process.env.DB_HOST,
-      port: +(process.env.DB_PORT ?? 3306),
-      username: process.env.DB_USER,
-      password: process.env.DB_PASSWORD,
-      database: process.env.DB_NAME,
-      logging: true,
-      synchronize: true, // recomendable false en producción
-      autoLoadEntities: true,
-      entities: [__dirname + '/**/*.entity{.ts,.js}'],
-    }),
+  type: 'mysql',
+  host: process.env.DB_HOST,
+  port: +(process.env.DB_PORT ?? 3306),
+  username: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  
+  // Configuración SSL más permisiva para Aiven
+  ssl: {
+    rejectUnauthorized: false,
+  },
+  
+  // Extra options para MySQL con SSL
+  extra: {
+    ssl: {
+      rejectUnauthorized: false,
+    },
+  },
+  
+  synchronize: process.env.NODE_ENV !== 'production',
+  autoLoadEntities: true,
+  logging: process.env.NODE_ENV !== 'production',
+}),
 
-    // Servir archivos estáticos (uploads) en /uploads/<filename>
+    // Servir archivos estáticos
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),
       serveRoot: '/uploads',
     }),
 
-    // Tus módulos
+    // Módulos de tu app
     ProductModule,
     PaymentModule,
     CustomerModule,
@@ -55,6 +68,7 @@ import { AuthModule } from './auth/auth.module';
     UserModule,
     PurchaseModule,
     AuthModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],

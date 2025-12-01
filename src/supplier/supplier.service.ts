@@ -57,4 +57,15 @@ export class SupplierService {
 
     return { message: `Supplier with id ${id} has been deactivated` };
   }
+
+  async reactivate(id: number): Promise<Supplier> {
+    const supplier = await this.supplierRepository.findOne({ where: { id } });
+
+    if (!supplier) {
+      throw new NotFoundException(`Proveedor con id ${id} no encontrado`);
+    }
+
+    supplier.isActive = true;
+    return this.supplierRepository.save(supplier);
+  }
 }

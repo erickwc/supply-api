@@ -43,4 +43,12 @@ export class PurchaseDetailsController {
   async remove(@Param('id') id: string) {
     return this.purchaseDetailsService.remove(+id);
   }
+
+  @Get('by-purchase/:purchaseId')
+findByPurchase(
+  @Param('purchaseId', ParseIntPipe) purchaseId: number,
+) {
+  return this.purchaseDetailsService.findByPurchase(purchaseId);
+}
+
 }
